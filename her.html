@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>For Ayantika — I love you sm 💖💖💖💖</title>
+
+  <!-- Google font (optional) -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;600;800&family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --pink1: #ffd1e8;
+      --pink2: #ff9acb;
+      --accent: #ff4da6;
+      --glass: rgba(255,255,255,0.18);
+      --card-bg: linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+      --text: #3b0a2a;
+    }
+
+    html,body{
+      height:100%;
+      margin:0;
+      font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: radial-gradient(1000px 600px at 10% 10%, rgba(255,154,203,0.12), transparent),
+                  radial-gradient(800px 500px at 90% 90%, rgba(255,77,166,0.08), transparent),
+                  linear-gradient(180deg, var(--pink1), var(--pink2));
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    /* Centering container */
+    .wrap{
+      min-height:100%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:48px 20px;
+      box-sizing:border-box;
+    }
+
+    /* Card */
+    .card{
+      width:100%;
+      max-width:920px;
+      border-radius:22px;
+      padding:34px;
+      position:relative;
+      overflow:hidden;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02)),
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.01) 0 1px, transparent 1px 10px);
+      box-shadow: 0 10px 40px rgba(200,30,90,0.12), inset 0 1px 0 rgba(255,255,255,0.05);
+      backdrop-filter: blur(6px) saturate(1.1);
+    }
+
+    /* Floating hearts container (absolute) */
+    .hearts {
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      overflow:hidden;
+    }
+
+    /* heart element style - invisible initially */
+    .hearts .heart {
+      position:absolute;
+      width:36px;
+      height:36px;
+      transform:translate(-50%,-50%) scale(1);
+      will-change: transform, opacity;
+      opacity:0;
+      animation: floatUp linear infinite;
+    }
+
+    /* heart shape using pseudo elements */
+    .heart .shape{
+      width:100%;
+      height:100%;
+      position:relative;
+      transform-origin:center;
+    }
+    .heart .shape::before,
+    .heart .shape::after{
+      content:"";
+      position:absolute;
+      width:60%;
+      height:60%;
+      background:var(--accent);
+      border-radius:50%;
+      top:0;
+      left:20%;
+      transform-origin:center;
+      box-shadow: 0 3px 10px rgba(255,77,166,0.45);
+    }
+    .heart .shape::after{
+      left:0;
+      top:0;
+    }
+    /* rotate to make heart point */
+    .heart .shape svg{
+      position:absolute;
+      left:0; top:0;
+      width:100%; height:100%;
+    }
+
+    /* animation timing (randomized via JS) */
+    @keyframes floatUp{
+      0% { transform: translateY(0) scale(0.9); opacity:0; filter: blur(0.4px); }
+      5% { opacity:1; }
+      50% { opacity:0.95; transform: translateY(-40vh) scale(1.05); }
+      100% { transform: translateY(-90vh) scale(1.1); opacity:0; filter: blur(1px); }
+    }
+
+    /* main content layout */
+    .content{
+      display:flex;
+      gap:28px;
+      align-items:center;
+      justify-content:space-between;
+      flex-wrap:wrap;
+    }
+
+    .left{
+      flex:1 1 360px;
+      min-width:260px;
+      padding:10px 12px;
+    }
+
+    .title{
+      font-family: "Great Vibes", cursive;
+      font-size:52px;
+      margin:6px 0 12px 0;
+      color: #fff;
+      text-shadow:
+        0 4px 20px rgba(255,77,166,0.28),
+        0 1px 0 rgba(255,255,255,0.06);
+      display:flex;
+      align-items:center;
+      gap:14px;
+    }
+
+    /* animated heart inside title */
+    .title .big-heart{
+      font-size:34px;
+      display:inline-block;
+      transform-origin:center;
+      animation: heartbeat 1.1s ease-in-out infinite;
+      filter: drop-shadow(0 6px 14px rgba(255,77,166,0.25));
+    }
+
+    @keyframes heartbeat{
+      0%{ transform:scale(1); }
+      30%{ transform:scale(1.14); }
+      45%{ transform:scale(0.98); }
+      60%{ transform:scale(1.07); }
+      100%{ transform:scale(1); }
+    }
+
+    .subtitle{
+      font-size:18px;
+      color: rgba(255,255,255,0.92);
+      margin-bottom:18px;
+      max-width:680px;
+    }
+
+    /* message box */
+    .message-box{
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+      padding:18px;
+      border-radius:14px;
+      box-shadow: 0 6px 20px rgba(80,0,50,0.06);
+      color: #fff;
+    }
+
+    .main-phrase{
+      font-weight:800;
+      letter-spacing:0.6px;
+      font-size:28px;
+      margin:0 0 10px 0;
+    }
+
+    .phrase-small{
+      margin:0;
+      font-size:14px;
+      opacity:0.95;
+    }
+
+    /* right column for interactions */
+    .right{
+      width:320px;
+      min-width:260px;
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+      align-items:stretch;
+    }
+
+    .controls{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+
+    button, .btn{
+      background: linear-gradient(180deg, #fff, rgba(255,255,255,0.92));
+      border:none;
+      padding:12px 16px;
+      border-radius:12px;
+      cursor:pointer;
+      font-weight:600;
+      box-shadow: 0 8px 20px rgba(200,30,90,0.12);
+      transition: transform 160ms ease, box-shadow 160ms;
+    }
+    button:hover{ transform: translateY(-4px); }
+    .btn-pink{
+      background: linear-gradient(180deg, #ff89bd, #ff4da6);
+      color:white;
+      box-shadow: 0 8px 30px rgba(255,77,166,0.2);
+    }
+
+    .surprise {
+      min-height:120px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding:14px;
+      border-radius:12px;
+      background: linear-gradient(90deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+      color:#fff;
+      font-size:16px;
+      font-weight:600;
+    }
+
+    .surprise .cute-msg {
+      opacity:0;
+      transform: translateY(10px) scale(0.98);
+      animation: msgIn 600ms ease forwards;
+    }
+
+    @keyframes msgIn{
+      to { opacity:1; transform: translateY(0) scale(1); }
+    }
+
+    /* small footer */
+    .footer{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:8px;
+      margin-top:14px;
+      color: rgba(255,255,255,0.9);
+      font-size:13px;
+    }
+
+    /* responsive */
+    @media (max-width:820px){
+      .content{ flex-direction:column-reverse; align-items:stretch; }
+      .title{ font-size:44px; }
+      .right{ width:100%; }
+    }
+
+    /* little sparkle animation for messages */
+    .sparkle {
+      position:absolute;
+      width:12px; height:12px;
+      border-radius:50%;
+      background: radial-gradient(circle at 30% 30%, #fff, #ffd7ef 40%, transparent 70%);
+      opacity:0.9;
+      filter: blur(.4px);
+      transform: translate(-50%,-50%) scale(.8);
+      pointer-events:none;
+      animation: pop 750ms ease-out forwards;
+    }
+    @keyframes pop {
+      from { transform: translate(-50%,-50%) scale(.3); opacity:0; }
+      40% { opacity:1; }
+      to { transform: translate(-50%,-220%) scale(0.9); opacity:0; }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card" role="main" aria-label="Love card for my kuchupuchu">
+      <div class="hearts" id="heartsContainer" aria-hidden="true"></div>
+
+      <div class="content">
+        <div class="left">
+          <div class="title" aria-hidden="false">
+            <span class="big-heart" aria-hidden="true">💖</span>
+            <span style="display:inline-block;">
+              Happy wala birthday my Kuchupuchu <3
+            </span>
+          </div>
+
+          <div class="subtitle">
+            For <strong>Ayantika</strong> — Umm yk that i reallllyyyyyyy loveeeeee urrrrrr smile 🥰 tai eta banalam to make u giggle 🎀 ilysm 💖
+            btw click the button , there is a special surprise for you 
+          </div>
+
+          <div class="message-box" role="region" aria-label="Main message">
+            <p class="main-phrase">I love you yaar 💞</p>
+            <p class="phrase-small">Made with love just for you hehe 💕💕</p>
+          </div>
+        </div>
+
+        <div class="right">
+          <div class="controls" role="group" aria-label="Controls">
+            <button class="btn btn-pink" id="spawnHeartBtn" title="Spawn a floating heart">Tap for a heart 💓</button>
+            <button class="btn" id="surpriseBtn" title="Reveal a sweet message">Tap for a surprise 💌</button>
+            <button class="btn" id="resetBtn" title="Reset messages and hearts">Reset ↺</button>
+          </div>
+
+          <div class="surprise" id="surpriseArea" aria-live="polite">
+            <span style="opacity:0.9">Tap "Tap for a surprise" to reveal sweet messages here</span>
+          </div>
+
+          <div style="display:flex; gap:10px; align-items:center; justify-content:space-between;">
+            <div style="display:flex; gap:10px; align-items:center;">
+              <button class="btn" id="musicToggle" aria-pressed="false" title="Toggle music">Play music 🎶</button>
+              <label style="font-size:13px; color:rgba(255,255,255,0.9);">Music (optional)</label>
+            </div>
+
+            <div style="font-size:13px; color:rgba(255,255,255,0.9); text-align:right;">
+              <div>Made with ❤ for Ayantika</div>
+              <div style="opacity:0.86; font-size:12px;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer" aria-hidden="true">
+        <div>Keep this page safe — it's your little love note.</div>
+        <div style="opacity:0.9; font-weight:600;">💌</div>
+      </div>
+
+      <!-- audio element: replace 'music.mp3' with your file (same folder) -->
+      <audio id="bgMusic" loop preload="none">
+        <source src="music.mp3" type="audio/mpeg">
+        <!-- If you don't put a music file, the toggle will be disabled -->
+      </audio>
+    </div>
+  </div>
+
+  <script>
+    /* ========= Configuration ========= */
+    const messages = [
+      "suddenly life e chole asle ar akhon toamr kotha sob somai bhabi 🙃. 💕                                             LOVE YOU YAAR 💕",
+      "Tumi koto bhaloooo yaarrrrrrrrr 💖💖",
+      "I LOVEEEEEEEE UUUU SOOO MUCHHHHHHHHHH ",
+      "You are only mineeeeeeeee ",
+      "YOU ARE AS BEAUTIFUL AS THE MOON 🌒",
+      "you are cute 🎀",
+      "YOU AREEE THEEEE BESTTTTT !!!!!!!!!!",
+      "YOU MAKE MY DAY SOOO BETTERRR ",
+     
+    ];
+
+    /* ========= Helpers ========= */
+    const heartsContainer = document.getElementById('heartsContainer');
+    const spawnHeartBtn = document.getElementById('spawnHeartBtn');
+    const surpriseBtn = document.getElementById('surpriseBtn');
+    const surpriseArea = document.getElementById('surpriseArea');
+    const resetBtn = document.getElementById('resetBtn');
+    const musicToggle = document.getElementById('musicToggle');
+    const bgMusic = document.getElementById('bgMusic');
+
+    // message index tracking (shows messages one by one)
+    let msgIndex = 0;
+    let heartCount = 0;
+
+    /* Creates a floating heart element at a random horizontal position */
+    function createFloatingHeart(xPosPercent = null) {
+      heartCount++;
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      // random horizontal position if not given
+      const left = (xPosPercent === null) ? Math.random() * 100 : xPosPercent;
+      heart.style.left = left + '%';
+      // start vertical near bottom-ish area
+      heart.style.top = (60 + Math.random() * 30) + '%';
+
+      // random size
+      const size = 18 + Math.round(Math.random() * 44);
+      heart.style.width = size + 'px';
+      heart.style.height = size + 'px';
+
+      // random animation duration & delay
+      const duration = (8 + Math.random() * 6).toFixed(2);
+      const delay = (Math.random() * 0.6).toFixed(2);
+      heart.style.animationDuration = duration + 's';
+      heart.style.animationDelay = delay + 's';
+
+      // root shape: use an inline svg for sharper heart shape on every background
+      heart.innerHTML = `
+        <div class="shape" aria-hidden="true">
+          <svg viewBox="0 0 32 29" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;transform:translateY(-6%);">
+            <path d="M23.6 1C20.9 1 19 3 16 6 13 3 11.1 1 8.4 1 3.5 1 0 5.3 0 10.2 0 18.1 16 28 16 28s16-9.9 16-17.8C32 5.3 28.5 1 23.6 1z"
+                  fill="${getComputedStyle(document.documentElement).getPropertyValue('--accent') || '#ff4da6'}"/>
+          </svg>
+        </div>
+      `;
+
+      // remove after its animation ends to keep DOM clean
+      heart.addEventListener('animationend', () => {
+        heart.remove();
+      });
+
+      // small pop sound when heart is clicked
+      heart.addEventListener('click', (e) => {
+        spawnSparkle(e.clientX, e.clientY);
+        revealMessage(); // clicking heart also reveals a message
+      });
+
+      heartsContainer.appendChild(heart);
+      // tiny entrance transform for niceness
+      requestAnimationFrame(()=> heart.style.opacity = 1);
+    }
+
+    /* Reveal next message in surprise area */
+    function revealMessage() {
+      // if we've exhausted messages, loop or show a special line
+      if (msgIndex >= messages.length) {
+        msgIndex = 0;
+      }
+      const text = messages[msgIndex++];
+      surpriseArea.innerHTML = ''; // clear
+      const span = document.createElement('div');
+      span.className = 'cute-msg';
+      span.textContent = text;
+      surpriseArea.appendChild(span);
+
+      // add couple sparkles around the surprise area
+      for (let i=0;i<3;i++){
+        setTimeout(()=> spawnSparkleNear(surpriseArea), i*120);
+      }
+    }
+
+    /* spawn small sparkle at (x,y) window coordinates */
+    function spawnSparkle(x, y) {
+      const s = document.createElement('div');
+      s.className = 'sparkle';
+      document.body.appendChild(s);
+      s.style.left = x + 'px';
+      s.style.top = y + 'px';
+      setTimeout(()=> s.remove(), 900);
+    }
+
+    function spawnSparkleNear(container){
+      const rect = container.getBoundingClientRect();
+      const x = rect.left + Math.random() * rect.width;
+      const y = rect.top + Math.random() * rect.height;
+      spawnSparkle(x, y);
+    }
+
+    /* ======== Event bindings ======== */
+    spawnHeartBtn.addEventListener('click', () => {
+      // spawn a few hearts for a nicer effect
+      for (let i=0;i<4;i++){
+        setTimeout(()=> createFloatingHeart(20 + Math.random()*60), i*90);
+      }
+    });
+
+    surpriseBtn.addEventListener('click', () => {
+      revealMessage();
+      // spawn a small cluster of hearts
+      for (let i=0;i<6;i++){
+        setTimeout(()=> createFloatingHeart(15 + Math.random()*70), i*120);
+      }
+    });
+
+    resetBtn.addEventListener('click', () => {
+      // clear messages and hearts
+      surpriseArea.innerHTML = '<span style="opacity:0.9">Tap "Tap for a surprise" to reveal sweet messages here</span>';
+      msgIndex = 0;
+      // remove existing hearts from DOM
+      document.querySelectorAll('.hearts .heart').forEach(h => h.remove());
+    });
+
+    // music toggle handling, disabled if no source
+    function updateMusicButton(){
+      if (!bgMusic.querySelector('source') || !bgMusic.querySelector('source').getAttribute('src')) {
+        musicToggle.disabled = true;
+        musicToggle.textContent = 'No music file';
+        musicToggle.title = 'Place a music.mp3 file in the same folder to enable.';
+        return;
+      } else {
+        musicToggle.disabled = false;
+      }
+      if (bgMusic.paused) {
+        musicToggle.textContent = 'Play music 🎶';
+        musicToggle.setAttribute('aria-pressed', 'false');
+      } else {
+        musicToggle.textContent = 'Pause music 🔕';
+        musicToggle.setAttribute('aria-pressed', 'true');
+      }
+    }
+
+    musicToggle.addEventListener('click', async () => {
+      try {
+        if (bgMusic.paused) {
+          // user initiated play; browsers require gesture
+          await bgMusic.play();
+        } else {
+          bgMusic.pause();
+        }
+      } catch (err) {
+        // ignore play errors (autoplay policies)
+        console.warn('Music failed to play:', err);
+      }
+      updateMusicButton();
+    });
+
+    // initialize button state when DOM loaded
+    document.addEventListener('DOMContentLoaded', () => {
+      updateMusicButton();
+
+      // gently spawn a few hearts initially
+      for (let i=0;i<8;i++){
+        setTimeout(()=> createFloatingHeart(10 + Math.random()*80), i*220);
+      }
+
+      // subtle pulsing of the main heart element color
+      setInterval(()=> {
+        const big = document.querySelector('.big-heart');
+        if(!big) return;
+        big.style.transform = 'scale(1.05)';
+        setTimeout(()=> big.style.transform = 'scale(1)', 420);
+      }, 2800);
+    });
+
+    // keyboard accessibility: space -> reveal message; H -> spawn heart
+    document.addEventListener('keydown', (e) => {
+      if (e.code === 'Space') {
+        e.preventDefault();
+        revealMessage();
+      } else if (e.key.toLowerCase() === 'h') {
+        createFloatingHeart();
+      }
+    });
+
+    // small improvement: click anywhere on card to spawn a tiny heart at that click spot
+    document.querySelector('.card').addEventListener('click', (e) => {
+      // don't trigger when clicking controls/buttons (they handle themselves)
+      if (e.target.closest('button')) return;
+      const rect = heartsContainer.getBoundingClientRect();
+      const xPerc = ((e.clientX - rect.left) / rect.width) * 100;
+      createFloatingHeart(xPerc);
+      spawnSparkle(e.clientX, e.clientY);
+    });
+
+    // Prevent accidental dragging of text
+    document.addEventListener('dragstart', e => e.preventDefault());
+  </script>
+</body>
+</html>
